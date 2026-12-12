@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fcf8f9" />
+    <title>键绘工坊 · KeyCanvas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="键绘工坊首页">
+        <span class="brand-mark">⌘</span>
+        <span class="brand-copy"><strong>键绘工坊</strong><small>KEYCANVAS STUDIO</small></span>
+      </a>
+      <div class="project-name">
+        <input id="project-name" value="未命名设计" aria-label="设计名称" />
+        <span class="saved-state"><i></i><span id="save-state">已保存到此浏览器</span></span>
+      </div>
+      <nav class="top-actions" aria-label="项目操作">
+        <button class="text-button" id="help-button">怎么用</button>
+        <button class="button" id="new-button">新建空白</button>
+        <button class="button" id="open-button">打开工程</button>
+        <button class="button" id="save-button">保存工程</button>
+        <button class="button primary" id="export-button">导出 BDI ↗</button>
+      </nav>
+      <input id="project-file" type="file" accept=".json,.bdi,application/json" hidden />
+    </header>
+
+    <main class="workspace">
+      <section class="editor-column">
+        <div class="editor-heading">
+          <div>
+            <p class="eyebrow">MY KEYBOARD DESIGN</p>
+            <h1>拼音 · <span id="layout-title">26 键</span></h1>
+          </div>
+          <label class="layout-select-label" for="layout-select">键盘布局</label>
+          <select id="layout-select" aria-label="选择键盘布局">
+            <option value="26">拼音 · 26 键</option>
+            <option value="9">拼音 · 九宫格</option>
+          </select>
+        </div>
+
+        <div class="canvas-toolbar">
+          <div class="mode-switch" role="group" aria-label="编辑模式">
+            <button class="active" id="edit-mode">编辑</button>
+            <button id="preview-mode">试打</button>
+          </div>
+          <button class="toolbar-link" id="select-all">全选按键</button>
+          <button class="toolbar-link" id="clear-selection">取消选择</button>
+          <button class="toolbar-link" id="undo-button" title="撤销上一项调整">↶ 撤销</button>
+          <span class="canvas-size">设计画布 · <b>1080 px</b></span>
+        </div>
+
+        <section class="design-canvas" id="design-canvas" aria-label="键盘设计画布">
+          <div class="canvas-note"><span class="note-dot"></span><span id="canvas-hint">点击一颗键，开始设计它</span><span class="canvas-resolution">1080 px</span></div>
+          <div class="keyboard-stage" id="keyboard-stage">
+            <div class="sticker-layer" id="sticker-layer"></div>
+            <div class="keyboard-shell" id="keyboard-shell">
+              <div class="suggestion-row">
+                <span class="command-symbol">⌘</span>
+                <span id="suggestion-one">你好</span>
+                <span id="suggestion-two">创作</span>
+                <span id="suggestion-three">灵感</span>
+                <span class="suggestion-more">⌄</span>
+              </div>
+              <div class="key-rows" id="key-rows"></div>
+            </div>
+          </div>
+          <div class="test-input-wrap" id="test-input-wrap" hidden>
+            <label for="test-input">试打预览</label>
+            <input id="test-input" placeholder="输入文字，预览你的键盘" />
+            <button id="clear-test">清空</button>
+          </div>
+          <div class="canvas-footer">
+            <span>选中按键后，可以单独调整它的样式</span>
+            <button id="download-preview">下载效果图 ↓</button>
+          </div>
+        </section>
+
+        <div class="steps" aria-label="制作步骤">
+          <span><i>1</i>上传图片</span><b>→</b><span><i>2</i>点中按键</span><b>→</b><span><i>3</i>添加装饰</span><b>→</b><span><i>4</i>试打和导出</span>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="inspector-head">
+          <div><p class="eyebrow">DESIGN ASSETS</p><h2>我的素材</h2></div>
+          <button class="button upload-button" id="upload-button">＋ 批量上传</button>
+          <input id="asset-files" type="file" accept="image/*,audio/*" multiple hidden />
+        </div>
+
+        <div class="asset-filter" role="tablist" aria-label="素材类型">
+          <button class="asset-tab active" data-filter="all">全部 <span id="asset-count">0</span></button>
+          <button class="asset-tab" data-filter="background">大背景</button>
+          <button class="asset-tab" data-filter="sticker">贴纸 / 插图</button>
+          <button class="asset-tab" data-filter="sound">音效</button>
+          <button class="toolbar-link add-sticker" id="add-sticker">＋ 加个贴纸</button>
+        </div>
+        <div class="asset-grid" id="asset-grid"><div class="empty-assets">上传图片，或点「加个贴纸」开始装饰</div></div>
+        <div class="asset-details" id="asset-details">
+          <div class="asset-name-row"><span id="selected-asset-name">还没有选中素材</span><button class="toolbar-link" id="rename-asset" hidden>改名字</button></div>
+          <div class="asset-actions">
+            <button class="button" id="apply-background">设为大背景</button>
+            <button class="button" id="apply-sticker">添加到键盘上</button>
+            <button class="button" id="apply-key-image">图片直接当按键</button>
+          </div>
+          <div class="asset-extra">
+            <button class="toolbar-link" id="remove-background">去背景（即将支持）</button>
+            <button class="toolbar-link" id="replace-image">替换素材</button>
+            <button class="toolbar-link" id="delete-asset">删除</button>
+            <button class="toolbar-link" id="preview-asset-sound" hidden>▶ 试听此音效</button>
+            <select id="asset-kind" aria-label="素材类型"><option value="sticker">贴纸 / 插图</option><option value="background">大背景</option><option value="sound">音效</option></select>
+          </div>
+          <p class="helper-text" id="asset-helper">未选中按键时，背景将应用于整套键盘。也可以先点一颗键，再添加图片。</p>
+        </div>
+
+        <div class="inspector-tabs" role="tablist" aria-label="设计属性">
+          <button class="panel-tab" data-panel="background">大背景</button>
+          <button class="panel-tab active" data-panel="key">按键</button>
+          <button class="panel-tab" data-panel="text">文字</button>
+          <button class="panel-tab" data-panel="effect">点击效果</button>
+          <button class="panel-tab" data-panel="sound">声音</button>
+        </div>
+
+        <section class="settings-panel" id="settings-panel"></section>
+      </aside>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="help-dialog">
+      <div class="dialog-content">
+        <button class="dialog-close" id="close-help" aria-label="关闭">×</button>
+        <p class="eyebrow">QUICK START</p><h2>开始设计你的键盘</h2>
+        <ol><li>选择 26 键或九宫格布局。</li><li>上传背景和贴纸，或从素材区添加可爱的装饰。</li><li>选中按键后，在右侧调整颜色、圆角和字体。</li><li>导出 iOS BDI 皮肤包，或保存可继续编辑的工程文件。</li></ol>
+        <p class="dialog-note">BDI 导出按公开皮肤包结构生成，尚未在百度输入法 iOS 客户端中实机验证。上传的音效会转换为 AIFF 并打入皮肤包。</p>
+      </div>
+    </dialog>
+    <script src="bdi-export.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
